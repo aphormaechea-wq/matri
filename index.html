@@ -97,20 +97,23 @@
   .route-distance{margin-top:1.4rem; color:var(--ink-soft); font-size:0.88rem; text-align:center;}
 
   .route-header{
-    display:grid; grid-template-columns:1fr 1fr; grid-template-rows:auto auto auto;
+    display:grid; grid-template-columns:1fr 1fr; grid-template-rows:auto auto auto auto;
     column-gap:2rem; row-gap:0.4rem; max-width:1100px; margin:0 auto; padding:0 1.5rem;
   }
   .rh-title{font-family:'Bodoni Moda', serif; font-size:1.25rem; font-weight:500; line-height:1.2;}
   .rh-address{color:var(--ink-soft); font-size:0.9rem;}
-  .rh-buttons{margin-top:0.3rem;}
+  .rh-time{font-family:'Jost', sans-serif; font-size:0.7rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold); margin-top:0.3rem;}
+  .rh-buttons{margin-top:0.5rem;}
   .rh-left{grid-column:1; text-align:left;}
   .rh-right{grid-column:2; text-align:right;}
   .rh-title.rh-left{grid-row:1;}
   .rh-title.rh-right{grid-row:1;}
   .rh-address.rh-left{grid-row:2;}
   .rh-address.rh-right{grid-row:2;}
-  .rh-buttons.rh-left{grid-row:3; justify-content:flex-start;}
-  .rh-buttons.rh-right{grid-row:3; justify-content:flex-end;}
+  .rh-time.rh-left{grid-row:3;}
+  .rh-time.rh-right{grid-row:3;}
+  .rh-buttons.rh-left{grid-row:4; justify-content:flex-start;}
+  .rh-buttons.rh-right{grid-row:4; justify-content:flex-end;}
 
   .route-scene{max-width:1100px; margin:1rem auto 0;}
   .route-scene img{width:100%; height:auto; display:block; filter:contrast(1.05);}
@@ -121,10 +124,12 @@
     .rh-buttons.rh-left, .rh-buttons.rh-right{justify-content:center;}
     .rh-title.rh-left{grid-row:1;}
     .rh-address.rh-left{grid-row:2;}
-    .rh-buttons.rh-left{grid-row:3; margin-bottom:1.4rem;}
-    .rh-title.rh-right{grid-row:4;}
-    .rh-address.rh-right{grid-row:5;}
-    .rh-buttons.rh-right{grid-row:6;}
+    .rh-time.rh-left{grid-row:3;}
+    .rh-buttons.rh-left{grid-row:4; margin-bottom:1.4rem;}
+    .rh-title.rh-right{grid-row:5;}
+    .rh-address.rh-right{grid-row:6;}
+    .rh-time.rh-right{grid-row:7;}
+    .rh-buttons.rh-right{grid-row:8;}
   }
 
   .rsvp-form{max-width:560px; margin:0 auto;}
@@ -368,6 +373,8 @@
     <h3 class="rh-title rh-right">La Fragua</h3>
     <p class="rh-address rh-left">Verbo Divino 499, Puerto Varas — la ceremonia religiosa.</p>
     <p class="rh-address rh-right">Ruta U-95 Km 4, sector Coñico, Purranque — la recepción.</p>
+    <p class="rh-time rh-left">12:30 hrs</p>
+    <p class="rh-time rh-right">15:00 hrs</p>
     <div class="contact-row rh-buttons rh-left">
       <a class="contact-link" href="https://waze.com/ul?ll=-41.320718,-72.986162&navigate=yes" target="_blank" rel="noopener">🚗 Abrir en Waze</a>
       <a class="contact-link" href="https://www.google.com/maps/search/?api=1&query=-41.320718,-72.986162" target="_blank" rel="noopener">📍 Ver en Maps</a>
@@ -793,7 +800,7 @@ Para reactivarlo: quita las marcas de comentario que envuelven esta sección.
   <div class="section-head reveal">
     <span class="eyebrow">Si quieres tener un gesto con nosotros</span>
     <h2 class="display">Regalos</h2>
-    <p>Tu presencia es lo más importante para nosotros. Si además quieres hacernos un regalo, nos encantaría que fuera a través de nuestra lista de novios en Paris, o alguno de los artículos puntuales que dejamos abajo. Preferimos no recibir regalos físicos fuera de estas opciones — si tienes algo distinto en mente, escríbenos antes y lo vemos juntos.</p>
+    <p>Tu presencia es lo más importante para nosotros. Si además quieres hacernos un regalo, nos encantaría que fuera a través de nuestra lista de novios en Paris, o directo por transferencia bancaria. Preferimos no recibir regalos físicos fuera de estas opciones — si tienes algo distinto en mente, escríbenos antes y lo vemos juntos.</p>
   </div>
 
   <div class="cards reveal">
@@ -809,16 +816,19 @@ Para reactivarlo: quita las marcas de comentario que envuelven esta sección.
       </div>
     </div>
     <div class="card" style="text-align:center;">
-      <h3>Nuestra lista de deseos</h3>
-      <p>Algunos artículos específicos que de verdad nos harían felices, cada uno con su link directo de compra.</p>
+      <h3>Transferencia Bancaria</h3>
+      <p>Si prefieres hacer una transferencia directa, toca el botón para copiar nuestros datos.</p>
       <div class="contact-row" style="justify-content:center; margin-top:1.2rem;">
-        <button type="button" class="contact-link" id="ver-lista-btn">🎁 Ver lista específica</button>
+        <button type="button" class="contact-link" id="copy-transfer-btn">📋 Copiar datos</button>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Ventana modal con la lista específica de regalos -->
+<!-- Ventana modal con la lista específica de regalos: queda oculta y sin
+     acceso desde la página (se reemplazó por Transferencia Bancaria).
+     Para reactivarla, agrega de nuevo un botón con id="ver-lista-btn"
+     en algún lugar de la página.
 <div class="modal-overlay" id="lista-especifica-modal" aria-hidden="true">
   <div class="modal-panel">
     <button class="modal-close" id="lista-especifica-close" aria-label="Cerrar">&times;</button>
@@ -827,13 +837,6 @@ Para reactivarlo: quita las marcas de comentario que envuelven esta sección.
       <h2 class="display">Artículos puntuales</h2>
       <p>Si compras algo de aquí, toca "Ya la compré" para avisarnos por WhatsApp — así lo marcamos como regalado.</p>
     </div>
-    <!-- EDITA AQUÍ: agrega o cambia los artículos de la lista de deseos.
-         Copia una tarjeta completa (desde <div class="card gift-card"> hasta
-         el </div> de cierre) por cada artículo nuevo.
-         Reemplaza el número de WhatsApp (56912345678) por el real.
-         Para marcar un artículo como YA REGALADO para todos los visitantes,
-         agrégale la clase "gifted" a su <div class="card gift-card ..."> —
-         por ejemplo: class="card gift-card gifted" — y súbelo al repo. -->
     <div class="gift-grid">
       <div class="card gift-card" data-gift-id="gasificadora-go2">
         <div class="gift-img"><img src="https://www.kitchencenter.cl/cdn/shop/files/maquina-gasificadora-air-pack-go2-go2-2.jpg?v=1766517400" alt="Máquina Gasificadora Air Pack GO2" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'"></div>
@@ -874,6 +877,7 @@ Para reactivarlo: quita las marcas de comentario que envuelven esta sección.
     </div>
   </div>
 </div>
+-->
 
 <hr class="hair reveal">
 
@@ -1143,6 +1147,29 @@ esa sección (la apertura antes de ella y el cierre después de ella).
     });
   }
 
+
+  // ---- Copiar datos de transferencia bancaria ----
+  const copyTransferBtn = document.getElementById('copy-transfer-btn');
+  if(copyTransferBtn){
+    copyTransferBtn.addEventListener('click', async () => {
+      const texto = [
+        'Andrea Ponce Hormaechea',
+        'Banco Santander',
+        'Cuenta Corriente',
+        '0-000-74-62371-9',
+        '18.775.318-k',
+        'fam.grunwaldponce@gmail.com'
+      ].join('\n');
+      try{
+        await navigator.clipboard.writeText(texto);
+        const orig = copyTransferBtn.textContent;
+        copyTransferBtn.textContent = '✅ ¡Copiado!';
+        setTimeout(() => { copyTransferBtn.textContent = orig; }, 2000);
+      }catch(e){
+        copyTransferBtn.textContent = '📋 Copia manual arriba';
+      }
+    });
+  }
 
   // ---- Modal: lista específica de regalos ----
   const verListaBtn = document.getElementById('ver-lista-btn');
